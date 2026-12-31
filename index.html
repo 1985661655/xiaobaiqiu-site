@@ -191,8 +191,12 @@
  <p class="play-error" role="status" hidden>视频暂时没加载出来。<button type="button">重新加载</button></p>
 </dialog>
 <dialog id="lightbox" aria-label="放大软件界面">
- <div class="dialog-bar"><strong></strong><button class="magnify" aria-pressed="false">原尺寸</button><button type="button" class="close" aria-label="关闭界面"><svg class="icon" aria-hidden="true"><use href="#s-close"/></svg></button></div>
- <div class="fullsize" tabindex="0"><img alt="" id="fullimage"></div>
+ <div class="dialog-bar"><strong aria-live="polite"></strong>
+  <button type="button" class="slide-prev" aria-label="上一张界面"><svg class="icon" aria-hidden="true"><use href="#s-previous"/></svg></button>
+  <button type="button" class="slide-next" aria-label="下一张界面"><svg class="icon" aria-hidden="true"><use href="#s-next"/></svg></button>
+  <button type="button" class="magnify" aria-pressed="false">放大细节</button><button type="button" class="close" aria-label="关闭界面"><svg class="icon" aria-hidden="true"><use href="#s-close"/></svg></button></div>
+ <div class="fullsize" tabindex="0" role="region" aria-label="软件截图"><img alt="" id="fullimage" width="2000" height="1268" draggable="false"></div>
+ <p class="image-error" role="status" hidden>暂时无法打开这张界面。<button type="button">重新加载</button></p>
 </dialog>
 </body>
 </html>

@@ -121,7 +121,7 @@ footer .logo{font-size:18px;gap:7px;color:#edf2f0}
 footer>a:last-child{margin-left:auto;padding:8px 0}
 html:has(dialog[open]){overflow:hidden}
 dialog{background:#11161a;border-radius:16px;border:1px solid #ffffff22;color:white;max-width:min(96vw,1500px);width:min(94vw,148vh);max-height:96dvh;padding:0;box-shadow:0 15px 110px #000b}
-dialog::backdrop{background:#030608e6;backdrop-filter:blur(10px)}
+dialog::backdrop{background:#030608f0}
 dialog:focus{outline:0}
 .dialog-bar{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 18px;min-height:54px}
 .dialog-bar strong{font-size:15px;letter-spacing:-.02em;flex:1}
@@ -130,8 +130,19 @@ dialog:focus{outline:0}
 .dialog-bar .magnify{padding:5px 14px;font-size:13px}
 #lightbox{width:min(94vw,140vh)}
 .fullsize{max-height:calc(94dvh - 55px);overflow:auto;overscroll-behavior:contain}
-.fullsize img{display:block;width:100%}
-.fullsize.zoom img{width:1800px;max-width:none;cursor:zoom-out}
+.fullsize img{display:block;width:100%;height:auto;aspect-ratio:2000/1268;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.fullsize[aria-busy=true]{background:linear-gradient(120deg,#182125,#10161b)}
+.fullsize:focus-visible{outline-offset:-3px}
+#lightbox .dialog-bar strong{min-width:4em;white-space:nowrap}
+#lightbox .dialog-bar button .icon{width:17px;height:17px}
+.image-error{position:absolute;left:5%;top:50%;width:90%;text-align:center;font-size:14px;padding:8px;background:#090c0ff2;border-radius:8px}
+.image-error button{font-weight:600;color:var(--lime)}
+@media(max-width:370px){
+ #lightbox .dialog-bar strong{font-size:13px}
+ #lightbox .dialog-bar button{min-width:35px;height:35px}
+ #lightbox .dialog-bar .magnify{padding-inline:7px;font-size:12px}
+}
+.fullsize.zoom img{width:min(2000px,376%);max-width:none;cursor:zoom-out}
 @media(prefers-reduced-motion:no-preference){
  html.jump{scroll-behavior:smooth}
  @keyframes streak{0%{stroke-dashoffset:0;opacity:0}10%,80%{opacity:.88}100%{stroke-dashoffset:-2170;opacity:0}}
