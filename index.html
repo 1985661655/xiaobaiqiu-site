@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090c0f">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="小白球是一款为乒乓球友设计的 Mac 剪辑工具。自动寻找回合，逐帧微调，按回合数挑选好球，在本机导出整场或集锦。">
+  <meta property="og:title" content="小白球 · 乒乓球剪辑 for Mac">
+  <meta property="og:description" content="打完一场，留下好球。看看 18 分钟里最长的一分。">
+  <link rel="canonical" href="https://1985661655.github.io/xiaobaiqiu-site/">
+  <meta property="og:url" content="https://1985661655.github.io/xiaobaiqiu-site/">
+  <meta property="og:site_name" content="小白球">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://1985661655.github.io/xiaobaiqiu-site/assets/cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="小白球全场精修界面，回合列表和可调时间条">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <title>小白球 · 乒乓球剪辑 for Mac</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="interaction.js"></script>
+</head>
+<body>
+<noscript><p class="fallback">当前浏览器已停用脚本。<a href="media/film.mp4">观看短片</a> · <a href="#get">下载预览版</a></p></noscript>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+  <symbol id="s-arrow" viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></symbol>
+  <symbol id="s-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="s-play" viewBox="0 0 24 24"><path d="M8 5.6Q8 4.4 9.1 5l10 6.1q1.2.9 0 1.8L9.1 19Q8 19.6 8 18.4Z" stroke="currentColor" fill="currentColor"/></symbol>
+  <symbol id="s-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="s-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="s-previous" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="s-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="s-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/><rect x="4.5" y="10" width="15" height="11" rx="3"/></symbol>
+</svg>
+<a class="skip" href="#main">跳到正文</a>
+<header id="top">
+ <div class="wrapper nav">
+  <a href="#top" class="logo" aria-label="小白球，回到顶部"><img src="assets/mark.svg" alt="" width="38" height="38">小白球</a>
+  <nav aria-label="网站导览">
+   <a href="#studio">剪辑台</a>
+   <a href="#point">实拍回放</a>
+   <a href="#answers">常见问题</a>
+  </nav>
+  <a class="mini" href="#get">下载预览版<svg class="icon" aria-hidden="true"><use href="#s-down"/></svg></a>
+ </div>
+</header>
+<main id="main">
+ <section class="hero" aria-labelledby="slogan">
+  <div class="intro wrapper">
+   <div class="kicker"><span></span>乒乓球剪辑工具 <i></i> Mac 预览版</div>
+   <h1 id="slogan">打完一场，<wbr><em>留下好球<span>。</span></em></h1>
+   <p>导入整场录像，自动找出对打片段。<span>在 Mac 上挑选回合，剪成集锦。</span></p>
+   <div class="cta">
+    <a class="pill lime" data-download href="https://pan.quark.cn/s/ccc0bb9510cd" target="_blank" rel="noopener noreferrer" data-primary aria-label="下载 Mac 版，在新窗口打开夸克网盘"><svg class="icon" aria-hidden="true"><use href="#s-down"/></svg>下载 Mac 版</a>
+    <a class="pill film" data-trailer-open href="media/film.mp4" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#s-play"/></svg>看短片<span>00:34</span></a>
+   </div>
+   <a class="compat" href="#get">Apple 芯片 · macOS 13.4+ <span>安装须知</span></a>
+  </div>
+  <div class="studio" id="studio">
+   <div class="orbit" aria-hidden="true">
+    <svg viewBox="0 0 1800 750" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="trajectory" x1="0" y1="0" x2="1" y2=".03">
+       <stop stop-color="#7dd0c8" stop-opacity="0"/><stop offset=".16" stop-color="#8ac5c9" stop-opacity=".62"/><stop offset=".49" stop-color="#588575" stop-opacity=".08"/><stop offset=".93" stop-color="#d9ff73" stop-opacity=".7"/><stop offset="1" stop-color="#bdf986" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+      <path id="arc" d="M-36 700C93 357 390 238 914 258S1575 361 1841 6"/>
+     </defs>
+     <g fill="none" stroke="url(#trajectory)">
+      <use href="#arc" stroke-width="8" opacity=".55" filter="url(#bloom)"/>
+      <use href="#arc" stroke-width="1.6"/><use href="#arc" class="trace" stroke-width="4" stroke="#f4ffe6" stroke-linecap="round"/><use href="#arc" transform="translate(0,9)" opacity=".47"/>
+      <use href="#arc" transform="translate(0,19)" opacity=".25"/>
+      <use href="#arc" transform="translate(0,32)" opacity=".12"/>
+     </g>
+    </svg>
+   </div>
+   <button class="desktop" type="button" aria-haspopup="dialog" aria-label="放大查看当前软件界面" id="inspect">
+    <img id="view" src="assets/workbench-2000.webp" srcset="assets/workbench-1000.webp 1000w, assets/workbench-2000.webp 2000w" sizes="(max-width: 800px) 95vw, (max-width: 1280px) 89vw, 1120px" alt="全场精修，右侧是回合列表，下方可拖动起点和终点" width="2000" height="1268" fetchpriority="high">
+    <span class="expand"><svg class="icon" aria-hidden="true"><use href="#s-expand"/></svg>放大界面</span>
+   </button>
+   <div class="tour" role="group" aria-label="选择软件界面">
+    <button data-shot="workbench" aria-pressed="true">全场精修</button><button data-shot="rank" aria-pressed="false">一键成片</button><button data-shot="marks" aria-pressed="false">逐板复盘</button><button data-shot="deliver" aria-pressed="false">导出视频</button>
+   </div>
+   <p class="desc" id="desc" aria-live="polite">点开右侧回合，拖动时间条两端。想再准一点，直接输入落地时间。</p>
+  </div>
+ </section>
+ <section class="demo wrapper" id="point" aria-labelledby="highlight">
+   <div class="story">
+    <div>
+      <div class="section-label"><span class="dot"></span>一场球 · 真实录像</div>
+      <h2 id="highlight">18 分钟里，<br>最长的 <em>9.17 秒。</em></h2>
+    </div>
+    <div class="story-side">
+      <p>把结尾调到球落地的那一刻。整理好 99 个回合后，选「长回合」，这一分就排在最前。</p>
+      <a class="text-link" data-trailer-open href="media/film.mp4" aria-haspopup="dialog">看 34 秒剪辑演示<svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></a>
+    </div>
+   </div>
+   <div class="screening">
+    <video id="rally" playsinline muted preload="none" poster="assets/point.webp" width="1280" height="720" aria-label="第 28 回合实拍，无声回放，含发球前准备" controls>
+      <source media="(min-width: 960px)" src="media/point-1080.mp4" type="video/mp4">
+      <source src="media/point.mp4" type="video/mp4">
+    </video>
+    <p class="point-error" role="status" hidden>回放加载失败。<a href="media/point.mp4" target="_blank" rel="noreferrer noopener">单独打开</a></p>
+    <button type="button" id="playRally" aria-label="播放第 28 回合" hidden><svg class="icon" aria-hidden="true"><use href="#s-play"/></svg></button>
+   </div>
+   <div class="caption">
+     <div><strong>第 28 回合</strong> <span>05:07.93 – 05:17.10</span></div>
+     <p>手动精修，另含 0.3 秒准备画面。人脸已模糊，原声已移除。</p>
+     <div class="speeds" role="group" aria-label="回放速度"><button data-rate=".5" aria-pressed="false">0.5×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+   </div>
+ </section>
+ <section class="how wrapper" aria-labelledby="how-title">
+  <div class="section-label">从录像到成片</div>
+  <h2 id="how-title">每一步，<span>都能自己做主。</span></h2>
+  <div class="features">
+   <div class="feature-menu" role="group" aria-label="浏览操作">
+    <button data-feature="sound" aria-pressed="true"><span>01</span><span><b>导入就能剪</b><small>自动找球台。旁边也有人打球时，关掉声音辅助，只看画面。视频原声照常保留。</small></span></button>
+    <button data-feature="edit" aria-pressed="false"><span>02</span><span><b>多留一拍，看到落地</b><small>起点和终点各留 5 秒调整空间。拖到边缘，还能往外找。支持逐帧查看和撤销。</small></span></button>
+    <button data-feature="rank" aria-pressed="false"><span>03</span><span><b>按回合数挑好球</b><small>想看最长的 5 个回合，或节奏最快的 10 个回合？先定规则，再拖动片段调整顺序。</small></span></button>
+    <button data-feature="deliver" aria-pressed="false"><span>04</span><span><b>整场留底，精彩单发</b><small>选本回合、全部回合、收藏或精选。试听配乐，决定留多少原声，再导出 MP4。</small></span></button>
+   </div>
+   <button type="button" id="detail" class="detail-view" aria-haspopup="dialog" aria-label="放大操作界面">
+     <img src="assets/sound-1000.webp" width="1000" height="634" alt="自动剪辑设置，可分别选择是否用声音辅助回合切分和数板" loading="lazy" decoding="async">
+     <span class="expand"><svg class="icon" aria-hidden="true"><use href="#s-expand"/></svg>放大界面</span>
+   </button>
+  </div>
+ </section>
+ <section class="get wrapper" id="get" aria-labelledby="ready">
+  <div class="offer">
+    <img class="racket" src="assets/paddle.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <div>
+     <div class="section-label">Mac 预览版 · 3.15.0</div>
+     <h2 id="ready">下一场，<br>把好球带回来。</h2>
+     <p>Apple 芯片 Mac　·　macOS 13.4 或更高</p>
+     <div class="download"><a class="pill lime" data-download href="https://pan.quark.cn/s/ccc0bb9510cd" target="_blank" rel="noopener noreferrer" aria-label="前往夸克下载，在新窗口打开">前往夸克下载<svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></a><span>ZIP　41.7 MB</span></div>
+     <p class="small">公开预览版未经 Apple 公证，系统可能拦截。<a href="#install">查看安装说明</a></p>
+    </div>
+  </div>
+  <div class="trust"><svg class="icon" aria-hidden="true"><use href="#s-lock"/></svg><span>剪辑在本机完成，无需登录小白球。夸克网盘下载可能需要登录。</span></div>
+ </section>
+ <section class="faq wrapper" id="answers" aria-labelledby="questions">
+  <h2 id="questions">常见问题</h2>
+  <div>
+   <details id="install"><summary>我该怎么安装和核对文件？</summary>
+    <p>下载 ZIP 并解压，打开「小白球」。如果已经安装同名应用，先将新应用改名，保留旧版。这一版使用独立项目库。</p>
+    <p>预览版使用本地签名，未经 Apple 开发者身份签名及公证。系统可能拦截打开。若来源不明、校验值不符或系统提示文件受损，请停止安装。<a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">阅读 Apple 安全说明</a></p>
+    <div class="checklabel">下载文件的 SHA-256 校验值<button type="button" id="copy" aria-live="polite" hidden>复制</button></div>
+    <code id="checksum">0cd88eb2a0ea53ca89317b78dca0c40fdf98d55146db5cf7e9c38ca2c17bc381</code>
+   </details>
+   <details><summary>录像会上传到哪里？</summary>
+    <p>软件直接读取 Mac 上的录像，识别、剪辑、项目和导出都在本机完成。原片保留在原处。「备份剪辑方案」只保存剪辑记录，包含笔记和球员名，分享前请先检查。</p>
+   </details>
+   <details><summary>自动剪辑和数板有多准？</summary>
+    <p>公开预览版用画面寻找对打，自动结果需要核对。画面遮挡、多人走动、相邻球台都可能导致漏剪或误剪。无法稳定定位球台时，软件会继续分析全画面。可以用「查漏」补回合，或直接修正起止。</p>
+    <p>一板指一次真实碰拍。估算的板数和触球时间可以分别修正。手记总板数不会凭空添加触球点。页面演示来自已整理过的比赛项目，不代表自动识别准确率。</p>
+   </details>
+   <details><summary>球馆声音很嘈杂，怎么设置？</summary>
+    <p>默认关闭两项声音辅助。需要时，可以单独开启「用击球声辅助判断回合起止」或「用击球声辅助数板」。关闭它们也能保留原声。</p>
+   </details>
+   <details><summary>精彩优先、快节奏和长回合怎么选？</summary>
+    <p><b>精彩优先</b> 综合板数、收藏、节奏和时长。板数最多 35 分，收藏加 25 分，节奏和时长各占 20 分。你收藏过的好球会更靠前。</p>
+    <p><b>快节奏</b> 看相邻两板间隔的中位数，越短越靠前。没有足够的触球标记，或标记数与手记不同，就跳过这一分。</p>
+    <p><b>长回合</b> 按回合净时长从长到短排列。比如这场最长的回合是 9.17 秒，加上发球前的准备画面，导出约 9.47 秒。</p>
+   </details>
+   <details><summary>想用键盘看完一场，有哪些快捷键？</summary>
+    <p>按 <kbd>Shift</kbd> + <kbd>回车</kbd> 进入全屏，<kbd>空格</kbd> 播放或暂停。按 <kbd>↑</kbd> <kbd>↓</kbd> 切换回合，<kbd>←</kbd> <kbd>→</kbd> 逐帧查看。</p>
+    <p>按 <kbd>F</kbd> 收藏回合，<kbd>B</kbd> 记下当前动作。按 <kbd>Esc</kbd> 退出全屏，<kbd>⌘</kbd> + <kbd>E</kbd> 打开导出设置。</p>
+   </details>
+   <details><summary>现在支持哪些设备和格式？</summary>
+    <p>当前下载为 Apple 芯片 Mac 版，建议使用 MP4 或 MOV 录像。预览能否播放取决于系统解码支持。导出为 H.264 MP4，HDR 录像会转换为 SDR。</p>
+   </details>
+  </div>
+ </section>
+</main>
+<footer class="wrapper"><a class="logo" href="#top"><img src="assets/mark.svg" width="30" height="30" alt="">小白球</a><span>乒乓球剪辑工具</span><a href="#top">回到顶部 ↑</a></footer>
+<dialog id="trailer" aria-label="小白球宣传短片">
+ <div class="dialog-bar"><strong>最长的那一分</strong><a class="solo" href="media/film.mp4" target="_blank" rel="noopener noreferrer" aria-label="在新窗口单独看 1080p 短片">打开 1080p<svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></a><button type="button" data-trailer-close aria-label="关闭短片"><svg class="icon" aria-hidden="true"><use href="#s-close"/></svg></button></div>
+ <video controls playsinline preload="none" width="1920" height="1080" poster="assets/point.webp" aria-label="从整场录像里挑出最长回合，手动精修并导出" aria-describedby="synopsis">
+  <source media="(max-width: 959px)" src="media/film-720.mp4" type="video/mp4">
+  <source src="media/film.mp4" type="video/mp4">
+  <track kind="captions" label="中文解说" srclang="zh" src="media/film.zh.vtt">
+  <a href="media/film.mp4">直接播放 34 秒的短片</a>
+ </video>
+ <p id="synopsis" hidden>从一场约 18 分钟的录像里，自动分段后手动校正得到 99 个回合。把第 28 回合的终点调整到 5 分 17.1 秒，按时长挑出 5 个回合并导出。接着原速播放最长的第 28 回合，净时长 9.17 秒。短片包含原创音乐和拟音，没有现场录音。</p>
+ <p class="play-error" role="status" hidden>视频暂时没加载出来。<button type="button">重新加载</button></p>
+</dialog>
+<dialog id="lightbox" aria-label="放大软件界面">
+ <div class="dialog-bar"><strong></strong><button class="magnify" aria-pressed="false">原尺寸</button><button type="button" class="close" aria-label="关闭界面"><svg class="icon" aria-hidden="true"><use href="#s-close"/></svg></button></div>
+ <div class="fullsize" tabindex="0"><img alt="" id="fullimage"></div>
+</dialog>
+</body>
+</html>
